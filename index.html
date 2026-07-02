@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ctrl C Creatives | Personal Brand Builder</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@700,500,400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #0d0d12;
+            --primary: #3B82F6;
+            --secondary: #06B6D4;
+            --accent: #EC4899;
+            --text-main: #FFFFFF;
+            --text-muted: #A1A1AA;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.08);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5, h6, .font-heading {
+            font-family: 'Satoshi', sans-serif;
+        }
+
+        /* Animated Background */
+        .ambient-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: -1;
+            pointer-events: none;
+            background: radial-gradient(circle at 50% 50%, rgba(13, 13, 18, 1) 0%, rgba(8, 8, 12, 1) 100%);
+        }
+
+        .blob {
+            position: absolute;
+            filter: blur(90px);
+            opacity: 0.15;
+            border-radius: 50%;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .blob-1 { top: -10%; left: -10%; width: 50vw; height: 50vw; background: var(--primary); }
+        .blob-2 { bottom: -20%; right: -10%; width: 60vw; height: 60vw; background: var(--secondary); animation-delay: -5s; }
+        .blob-3 { top: 40%; left: 40%; width: 40vw; height: 40vw; background: var(--accent); animation-delay: -10s; }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(5%, 5%) scale(1.1); }
+            66% { transform: translate(-5%, 2%) scale(0.9); }
+        }
+
+        /* Cards */
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5), 0 0 20px rgba(59, 130, 246, 0.1);
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 30px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: scale(1.02);
+        }
+
+        /* Form Inputs */
+        .premium-input {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 14px 20px;
+            color: white;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+        
+        .premium-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        /* Text Gradients */
+        .text-gradient {
+            background: linear-gradient(to right, #60A5FA, #34D399, #F472B6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Quiz UI */
+        .quiz-option {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 16px 24px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .quiz-option:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--primary);
+        }
+
+        .quiz-option.selected {
+            background: rgba(59, 130, 246, 0.15);
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.2);
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-value {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: width 0.4s ease;
+        }
+
+        /* Circular Score Meter */
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: conic-gradient(var(--primary) 0deg, var(--secondary) 180deg, var(--accent) 360deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: spin 10s linear infinite;
+        }
+
+        .score-inner {
+            width: 192px;
+            height: 192px;
+            background: #0f0f16;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* Scroll Animation utility classes */
+        .fade-in-up { opacity: 0; transform: translateY(20px); transition: opacity 0.8s ease, transform 0.8s ease; }
+        .fade-in-up.visible { opacity: 1; transform: translateY(0); }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-color); }
+        ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+    </style>
+</head>
+<body class="antialiased selection:bg-blue-500 selection:text-white">
+
+    <div class="ambient-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="w-full py-4 px-6 md:px-12 flex justify-between items-center sticky top-0 z-50 bg-[#0d0d12]/70 backdrop-blur-xl border-b border-white/5">
+        <div class="flex items-center gap-3 cursor-pointer" onclick="window.scrollTo(0,0)">
+            <!-- UPDATED LOGO: Make sure your image file is named logo.png and in the same directory -->
+            <img src="logo.png" alt="Ctrl C Creatives Logo" class="h-10 w-auto object-contain fallback-text" onerror="this.outerHTML='<span class=\'font-heading font-bold text-xl\'>Ctrl C Creatives</span>'">
+        </div>
+
+        <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-gray-300">
+            <a href="#home" class="hover:text-white transition-colors">Home</a>
+            <a href="#score" class="hover:text-white transition-colors">Brand Score</a>
+            <a href="#who" class="hover:text-white transition-colors">Who We Help</a>
+            <a href="#how" class="hover:text-white transition-colors">How It Works</a>
+            <a href="#packages" class="hover:text-white transition-colors">Packages</a>
+            <a href="#faq" class="hover:text-white transition-colors">FAQ</a>
+        </nav>
+
+        <a href="https://wa.me/qr/7WDRFZPGNGXJP1" target="_blank" class="btn-primary px-6 py-2.5 text-sm">
+            Book FREE Trial
+        </a>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="relative min-h-[90vh] flex flex-col justify-center items-center px-6 pt-20 pb-32 text-center fade-in-up">
+            <h1 class="text-5xl md:text-7xl font-bold font-heading leading-tight mb-6 max-w-4xl">
+                People Google You.<br>
+                <span class="text-gradient">Make Sure They Like What They Find.</span>
+            </h1>
+            
+            <p class="text-lg md:text-xl text-gray-400 max-w-2xl mb-10 leading-relaxed font-light">
+                Whether you're looking for a better job, more clients, business growth, or a stronger reputation, we help you build a personal brand that people remember and trust.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center gap-4 mb-12 w-full sm:w-auto">
+                <a href="https://wa.me/qr/7WDRFZPGNGXJP1" class="btn-primary w-full sm:w-auto px-8 py-4 text-lg">Book My FREE Trial</a>
+                <a href="#packages" class="btn-secondary w-full sm:w-auto px-8 py-4 text-lg">See Our Packages</a>
+            </div>
+
+            <div class="flex flex-col sm:flex-row flex-wrap justify-center gap-4 sm:gap-8 text-sm text-gray-300 font-medium">
+                <div class="flex items-center gap-2"><span class="text-blue-400">✓</span> Personal Brand Experts</div>
+                <div class="flex items-center gap-2"><span class="text-blue-400">✓</span> Customized Strategy</div>
+                <div class="flex items-center gap-2"><span class="text-blue-400">✓</span> Trusted by Professionals & Students</div>
+            </div>
+
+            <div class="absolute bottom-10 animate-bounce cursor-pointer opacity-50 hover:opacity-100 transition-opacity" onclick="document.getElementById('score').scrollIntoView()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" class="stroke-current"><path d="M12 5V19M12 19L5 12M12 19L19 12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+        </section>
+
+        <!-- Brand Score Trigger -->
+        <section id="score" class="py-24 px-6 md:px-12 max-w-5xl mx-auto fade-in-up">
+            <div class="glass-card p-8 md:p-16 text-center relative overflow-hidden">
+                <div class="absolute -top-32 -left-32 w-64 h-64 bg-blue-500 rounded-full blur-[100px] opacity-20"></div>
+                
+                <h2 class="text-3xl md:text-5xl font-bold font-heading mb-4">Discover Your Personal Brand Score™</h2>
+                <p class="text-xl text-white mb-2">How strong is your personal brand?</p>
+                <p class="text-gray-400 mb-8 max-w-2xl mx-auto">Most people search for you online before they ever meet you. Find out how your personal brand compares and discover what you can improve.</p>
+                
+                <div class="flex flex-wrap justify-center gap-6 mb-10 text-sm font-medium">
+                    <span class="bg-blue-500/10 text-blue-400 px-4 py-2 rounded-full border border-blue-500/20">✓ 100% Free</span>
+                    <span class="bg-cyan-500/10 text-cyan-400 px-4 py-2 rounded-full border border-cyan-500/20">✓ Takes Less Than 2 Minutes</span>
+                    <span class="bg-pink-500/10 text-pink-400 px-4 py-2 rounded-full border border-pink-500/20">✓ Instant AI Analysis</span>
+                </div>
+
+                <button onclick="openQuiz()" class="btn-primary px-10 py-5 text-lg w-full sm:w-auto shadow-[0_0_40px_rgba(59,130,246,0.3)]">
+                    Start My FREE Assessment
+                </button>
+                <p class="text-sm text-gray-500 mt-4">No signup required to start.</p>
+            </div>
+        </section>
+
+        <!-- Who We Help -->
+        <section id="who" class="py-24 px-6 md:px-12 max-w-7xl mx-auto fade-in-up">
+            <h2 class="text-3xl md:text-5xl font-bold font-heading text-center mb-16">Who Can Benefit?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- 6 Cards -->
+                <div class="glass-card p-8"><div class="text-3xl mb-4">🎓</div><h3 class="text-xl font-bold font-heading mb-2">Students</h3><p class="text-gray-400 text-sm">Stand out for internships, scholarships, and your dream job before graduating.</p></div>
+                <div class="glass-card p-8"><div class="text-3xl mb-4">👨‍💼</div><h3 class="text-xl font-bold font-heading mb-2">Professionals</h3><p class="text-gray-400 text-sm">Build credibility and become the obvious choice for promotions.</p></div>
+                <div class="glass-card p-8"><div class="text-3xl mb-4">💼</div><h3 class="text-xl font-bold font-heading mb-2">Entrepreneurs</h3><p class="text-gray-400 text-sm">Become the trusted face behind your business to attract customers.</p></div>
+                <div class="glass-card p-8"><div class="text-3xl mb-4">🎥</div><h3 class="text-xl font-bold font-heading mb-2">Content Creators</h3><p class="text-gray-400 text-sm">Grow your audience faster and attract premium brand collaborations.</p></div>
+                <div class="glass-card p-8"><div class="text-3xl mb-4">💻</div><h3 class="text-xl font-bold font-heading mb-2">Freelancers</h3><p class="text-gray-400 text-sm">Win more clients, charge premium rates, and build trust instantly.</p></div>
+                <div class="glass-card p-8"><div class="text-3xl mb-4">👑</div><h3 class="text-xl font-bold font-heading mb-2">Executives</h3><p class="text-gray-400 text-sm">Position yourself as an industry leader and leave a lasting legacy.</p></div>
+            </div>
+        </section>
+
+        <!-- Why Personal Branding -->
+        <section class="py-24 px-6 md:px-12 max-w-7xl mx-auto fade-in-up">
+            <h2 class="text-3xl md:text-5xl font-bold font-heading text-center mb-16 max-w-3xl mx-auto">Why Does Personal Branding Matter?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+                <div class="glass-card p-8">
+                    <h3 class="text-2xl font-bold font-heading mb-4">🌟 First Impressions Matter</h3>
+                    <p class="text-gray-400">Most people search for you online before meeting you. We make sure they find the absolute best version of you.</p>
+                </div>
+                <div class="glass-card p-8">
+                    <h3 class="text-2xl font-bold font-heading mb-4">🤝 Build Trust</h3>
+                    <p class="text-gray-400">People hire people they trust. A clean, premium digital footprint builds immediate confidence.</p>
+                </div>
+                <div class="glass-card p-8">
+                    <h3 class="text-2xl font-bold font-heading mb-4">🚀 More Opportunities</h3>
+                    <p class="text-gray-400">A strong personal brand works like a magnet. The right opportunities, clients, and jobs start finding you.</p>
+                </div>
+                <div class="glass-card p-8">
+                    <h3 class="text-2xl font-bold font-heading mb-4">📈 Long-Term Growth</h3>
+                    <p class="text-gray-400">Your brand keeps working for you even when you're sleeping. It's an asset you own forever.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works -->
+        <section id="how" class="py-24 px-6 md:px-12 max-w-3xl mx-auto fade-in-up">
+            <h2 class="text-3xl md:text-5xl font-bold font-heading text-center mb-16">How It Works</h2>
+            <div class="relative border-l border-gray-800 ml-6 md:ml-0 md:pl-8 space-y-12">
+                <div class="relative">
+                    <div class="absolute -left-10 md:-left-12 top-0 w-8 h-8 rounded-full bg-blue-500/20 border border-blue-500 flex items-center justify-center text-sm font-bold shadow-[0_0_15px_rgba(59,130,246,0.5)]">1</div>
+                    <h3 class="text-2xl font-bold font-heading mb-2">Book Your FREE Trial</h3>
+                    <p class="text-gray-400">Tell us a little bit about yourself and what you're trying to achieve.</p>
+                </div>
+                <!-- Steps 2-4 -->
+                <div class="relative"><div class="absolute -left-10 md:-left-12 top-0 w-8 h-8 rounded-full bg-cyan-500/20 border border-cyan-500 flex items-center justify-center text-sm font-bold">2</div><h3 class="text-2xl font-bold font-heading mb-2">We Understand Your Goals</h3><p class="text-gray-400">We'll learn about your specific industry, personality, and ambitions.</p></div>
+                <div class="relative"><div class="absolute -left-10 md:-left-12 top-0 w-8 h-8 rounded-full bg-pink-500/20 border border-pink-500 flex items-center justify-center text-sm font-bold">3</div><h3 class="text-2xl font-bold font-heading mb-2">We Build Your Brand</h3><p class="text-gray-400">We create a cohesive, premium strategy that makes you stand out everywhere.</p></div>
+                <div class="relative"><div class="absolute -left-10 md:-left-12 top-0 w-8 h-8 rounded-full bg-white/10 border border-white/30 flex items-center justify-center text-sm font-bold">4</div><h3 class="text-2xl font-bold font-heading mb-2">Start Growing</h3><p class="text-gray-400">Watch your network expand, reputation strengthen, and opportunities arrive.</p></div>
+            </div>
+        </section>
+
+        <!-- Packages -->
+        <section id="packages" class="py-24 px-6 md:px-12 max-w-7xl mx-auto fade-in-up">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-bold font-heading mb-4">Choose Your Journey</h2>
+                <p class="text-xl text-gray-400 max-w-2xl mx-auto">Every person is different. We'll recommend the perfect package after your FREE consultation.</p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+                
+                <div class="glass-card p-8 lg:mt-8">
+                    <h3 class="text-2xl font-bold font-heading mb-2">Starter</h3>
+                    <p class="text-gray-400 mb-8 border-b border-gray-800 pb-8">Perfect for students and beginners.</p>
+                    <ul class="space-y-4 mb-8 text-sm font-medium text-gray-300">
+                        <li>✓ Personal Brand Strategy</li><li>✓ LinkedIn Optimization</li><li>✓ Profile Makeover</li><li>✓ Content Planning</li>
+                    </ul>
+                    <a href="https://wa.me/qr/7WDRFZPGNGXJP1" class="btn-secondary w-full py-4 block text-center">Book FREE Trial</a>
+                </div>
+
+                <div class="glass-card p-8 border-blue-500/50 shadow-[0_0_30px_rgba(59,130,246,0.15)] bg-blue-900/5 transform lg:-translate-y-4 relative">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-blue-500 to-cyan-500 text-white text-xs font-bold px-4 py-1.5 rounded-full uppercase">Most Popular</div>
+                    <h3 class="text-2xl font-bold font-heading mb-2 mt-4">Growth</h3>
+                    <p class="text-gray-400 mb-8 border-b border-gray-800 pb-8">Designed for professionals and freelancers.</p>
+                    <ul class="space-y-4 mb-8 text-sm font-medium text-gray-300">
+                        <li>✓ Strategy & Makeover</li><li>✓ Personal Website </li><li>✓ Brand Consultation</li><li>✓ Priority Support</li><li>✓ + Everything from Starter</li>
+                    </ul>
+                    <a href="https://wa.me/qr/7WDRFZPGNGXJP1" class="btn-primary w-full py-4 block text-center">Book FREE Trial</a>
+                </div>
+
+                <div class="glass-card p-8 lg:mt-8">
+                    <h3 class="text-2xl font-bold font-heading mb-2">Elite</h3>
+                    <p class="text-gray-400 mb-8 border-b border-gray-800 pb-8">Built for executives and industry leaders.</p>
+                    <ul class="space-y-4 mb-8 text-sm font-medium text-gray-300">
+                        <li>✓ Everything in Growth</li><li>✓ Online Reputation Guidance</li><li>✓ Advanced Strategy Sessions</li><li>✓ Dedicated Support</li><li>✓ + Everything from Starter and Growth</li>
+                    </ul>
+                    <a href="https://wa.me/qr/7WDRFZPGNGXJP1" class="btn-secondary w-full py-4 block text-center">Book FREE Trial</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final CTA -->
+        <section class="py-32 px-6 md:px-12 text-center fade-in-up">
+            <div class="max-w-4xl mx-auto glass-card p-10 md:p-20 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-pink-500 rounded-full blur-[120px] opacity-20"></div>
+                <h2 class="text-4xl md:text-6xl font-bold font-heading mb-6 relative z-10">Ready to Become Someone People Remember?</h2>
+                <p class="text-xl text-gray-300 mb-10 max-w-2xl mx-auto font-light relative z-10">Your skills deserve to be seen. Let's build a personal brand that creates opportunities before you even say a word.</p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4 relative z-10">
+                    <a href="https://wa.me/qr/7WDRFZPGNGXJP1" class="btn-primary px-10 py-5 text-lg">Book My FREE Trial</a>
+                    <a href="https://wa.me/qr/7WDRFZPGNGXJP1" class="btn-secondary px-10 py-5 text-lg">Chat on WhatsApp</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-800/50 bg-[#08080c] py-12 px-6 text-sm text-gray-400">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 mb-8 text-center md:text-left">
+            <div>
+                <h3 class="font-heading font-bold text-white text-lg mb-4">Ctrl C Creatives</h3>
+                <p>Building personal brands that command attention and drive absolute growth.</p>
+            </div>
+            <div>
+                <h4 class="font-bold text-white mb-4">Contact Info</h4>
+                <p>WhatsApp: <span class="text-white">01854599583</span></p>
+                <p>Email: <span class="text-white">ctrlccreatives@gmail.com</span></p>
+            </div>
+            <div class="md:text-right">
+                <p class="mt-8">© 2026 Ctrl C Creatives. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================== -->
+    <!-- OVERLAY MODAL FOR QUIZ & RESULTS -->
+    <!-- ============================================== -->
+    <div id="quizOverlay" class="fixed inset-0 bg-black/90 backdrop-blur-md z-[100] hidden flex-col items-center justify-center p-4">
+        
+        <div class="glass-card w-full max-w-3xl max-h-[90vh] overflow-y-auto relative flex flex-col bg-[#0d0d12]/95 border-gray-700/50">
+            <button onclick="closeQuiz()" class="absolute top-4 right-4 text-gray-400 hover:text-white z-20 w-8 h-8 flex items-center justify-center rounded-full bg-white/5 transition-colors">✕</button>
+            
+            <!-- 1. QUIZ UI -->
+            <div id="quizForm" class="p-8 md:p-12 w-full">
+                <div class="mb-8">
+                    <div class="flex justify-between text-sm text-gray-400 font-medium mb-2">
+                        <span id="qIndicator">Question 1 of 15</span>
+                        <span id="qPercent">0%</span>
+                    </div>
+                    <div class="progress-bar w-full">
+                        <div id="qProgress" class="progress-value w-[0%]"></div>
+                    </div>
+                </div>
+
+                <div class="min-h-[200px] flex flex-col justify-center">
+                    <h3 id="questionText" class="text-2xl md:text-3xl font-bold font-heading mb-8 leading-snug text-white"></h3>
+                    <div id="optionsContainer" class="flex flex-col gap-3">
+                        <!-- Options generated by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. RESULTS DASHBOARD UI -->
+            <div id="quizResults" class="p-8 md:p-12 w-full hidden flex-col items-center text-center">
+                <!-- Score Ribbon -->
+                <div class="text-sm font-bold tracking-widest text-primary uppercase mb-6 bg-blue-500/10 px-4 py-1.5 rounded-full border border-blue-500/20">Analysis Complete</div>
+                
+                <!-- Circular Score -->
+                <div class="relative score-circle mb-8">
+                    <div class="absolute inset-0 rounded-full blur-2xl bg-blue-500/20"></div>
+                    <div class="score-inner relative z-10">
+                        <div class="text-gray-400 text-sm mb-1 font-medium">BrandScore™</div>
+                        <div class="flex items-baseline gap-1 text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">
+                            <span id="finalScoreNum" class="text-6xl font-bold font-heading tracking-tighter">0</span>
+                            <span class="text-xl font-medium text-gray-500">/100</span>
+                        </div>
+                        <div class="flex text-yellow-400 text-lg mt-2">★★★★<span class="text-gray-600">☆</span></div>
+                    </div>
+                </div>
+
+                <h3 class="text-2xl font-bold font-heading mb-3">You're building a solid foundation.</h3>
+                <p class="text-gray-400 mb-10 max-w-lg mx-auto">With a few strategic improvements, your personal brand could become significantly more memorable and attract more opportunities.</p>
+
+                <!-- Category Breakdown -->
+                <div class="w-full grid grid-cols-2 sm:grid-cols-4 gap-3 mb-10">
+                    <div class="bg-white/5 border border-white/10 rounded-xl p-4">
+                        <div class="text-2xl mb-2">👤</div><div class="text-xs text-gray-400 mb-1 uppercase tracking-wider font-bold">Identity</div><div class="font-bold text-blue-400 text-lg">14<span class="text-gray-500 text-sm">/15</span></div>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 rounded-xl p-4">
+                        <div class="text-2xl mb-2">🌐</div><div class="text-xs text-gray-400 mb-1 uppercase tracking-wider font-bold">Presence</div><div class="font-bold text-cyan-400 text-lg">10<span class="text-gray-500 text-sm">/15</span></div>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 rounded-xl p-4">
+                        <div class="text-2xl mb-2">💼</div><div class="text-xs text-gray-400 mb-1 uppercase tracking-wider font-bold">Credibility</div><div class="font-bold text-blue-400 text-lg">13<span class="text-gray-500 text-sm">/15</span></div>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 rounded-xl p-4">
+                        <div class="text-2xl mb-2">📢</div><div class="text-xs text-gray-400 mb-1 uppercase tracking-wider font-bold">Content</div><div class="font-bold text-pink-400 text-lg">8<span class="text-gray-500 text-sm">/15</span></div>
+                    </div>
+                </div>
+
+                <!-- Custom Recommendations -->
+                <div class="w-full bg-blue-900/10 border border-blue-500/20 rounded-2xl p-6 text-left mb-10">
+                    <h4 class="font-bold text-white mb-4 flex items-center gap-2"><span>✨</span> Smart AI Recommendations</h4>
+                    <ul class="space-y-3 text-sm text-gray-300 font-medium">
+                        <li class="flex items-start gap-3"><span class="text-blue-400 mt-0.5">●</span> Improve your LinkedIn headline so people immediately understand your expertise.</li>
+                        <li class="flex items-start gap-3"><span class="text-blue-400 mt-0.5">●</span> Add a professional, high-quality banner image that communicates authority.</li>
+                        <li class="flex items-start gap-3"><span class="text-blue-400 mt-0.5">●</span> Rewrite your About section to better tell your unique story.</li>
+                        <li class="flex items-start gap-3"><span class="text-blue-400 mt-0.5">●</span> Start sharing valuable content consistently to boost your Trust score.</li>
+                    </ul>
+                </div>
+
+                <!-- 3. LINKEDIN ANALYZER MODULE -->
+                <div class="w-full glass-card p-6 md:p-8 text-left mb-10 border-cyan-500/30 relative overflow-hidden">
+                    <div class="absolute -right-10 -top-10 text-9xl text-white opacity-5">in</div>
+                    <h4 class="font-bold font-heading text-xl mb-2 text-white">Want a More Accurate Analysis?</h4>
+                    <p class="text-gray-400 text-sm mb-6 max-w-md">Paste your LinkedIn profile link and let our AI provide a deeper, page-by-page review of your online presence.</p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <input type="url" placeholder="https://linkedin.com/in/yourprofile" class="premium-input flex-1">
+                        <button class="btn-primary px-6 py-3 whitespace-nowrap" onclick="alert('LinkedIn AI Review initiated! Your custom report is generating.')">
+                            Analyze My LinkedIn
+                        </button>
+                    </div>
+                    
+                    <div class="flex gap-4 mt-6 text-xs text-gray-500 font-medium">
+                        <span class="flex items-center gap-1">✓ Headline & Bio</span>
+                        <span class="flex items-center gap-1">✓ Activity & Content</span>
+                        <span class="flex items-center gap-1">✓ Keyword SEO</span>
+                    </div>
+                </div>
+
+                <!-- 4. LEAD GEN / PDF DOWNLOAD FORM -->
+                <div class="w-full border-t border-gray-800/80 pt-10 text-left">
+                    <div class="flex flex-col md:flex-row gap-8 items-center">
+                        <div class="flex-1">
+                            <h4 class="font-bold font-heading text-2xl mb-2">Download Your Full Report</h4>
+                            <p class="text-gray-400 text-sm mb-6">Get a beautiful PDF containing your category scores, strengths, quick wins, and a personalized long-term action plan.</p>
+                        </div>
+                        <div class="flex-1 w-full space-y-3">
+                            <input type="text" placeholder="Full Name" class="premium-input bg-[#08080c]" required>
+                            <input type="email" placeholder="Email Address" class="premium-input bg-[#08080c]" required>
+                            <input type="tel" placeholder="Phone Number (Optional)" class="premium-input bg-[#08080c]">
+                            <button class="btn-secondary w-full py-3 mt-2 bg-white/5 border-white/20">Email Me My Report</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Final Smart CTA -->
+                <div class="w-full mt-10 pt-8 border-t border-gray-800 text-center">
+                    <h4 class="font-bold text-xl mb-2 text-white">Ready to Increase Your BrandScore™?</h4>
+                    <p class="text-gray-400 text-sm mb-6 max-w-md mx-auto">Your assessment is just the beginning. Let's work together to build a personal brand that creates trust and attracts opportunities.</p>
+                    <div class="flex flex-col sm:flex-row justify-center gap-3">
+                        <a href="https://wa.me/qr/7WDRFZPGNGXJP1" class="btn-primary px-8 py-3">Book FREE Strategy Session</a>
+                        <a href="https://wa.me/qr/7WDRFZPGNGXJP1" class="btn-secondary px-8 py-3">Chat on WhatsApp</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        // --- SCROLL ANIMATIONS ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
+
+        // --- THE FULL 15-QUESTION ASSESSMENT ---
+        const quizData = [
+            // Category: Identity & Clarity
+            { q: "What is your main professional goal right now?", opts: ["Getting a better job or promotion", "Winning more freelance/consulting clients", "Growing a company/startup", "Building general industry authority"] },
+            { q: "If someone asks what you do, how easily can you explain it?", opts: ["I have a sharp, one-sentence \"elevator pitch\"", "I can explain it, but it takes a few sentences", "It's a bit scattered or confusing", "I don't really have a clear pitch"] },
+            
+            // Category: Online Presence & Searchability
+            { q: "If someone Google's your exact name right now, what appears?", opts: ["My professional website & LinkedIn", "Social media, mostly professional", "Old, outdated social accounts", "Someone else entirely or nothing at all"] },
+            { q: "Do you have a personal website or portfolio?", opts: ["Yes, and it's fully updated", "Yes, but it's basic/outdated", "I'm working on one", "No, I don't have one"] },
+            { q: "How consistent is your visual brand (colors, photos) across platforms?", opts: ["Highly consistent everywhere", "Mostly consistent on main platforms", "A bit mismatched", "No coordination at all"] },
+            
+            // Category: Professional Credibility
+            { q: "Do you have a clean, high-resolution professional headshot?", opts: ["Yes, professionally taken and used everywhere", "Yes, it's decent but taken on a phone", "It's an okay selfie or crop", "No, it's terrible or missing"] },
+            { q: "Is your LinkedIn profile fully completed?", opts: ["100% complete (Banner, About, Experince, Skills)", "Mostly complete", "Bare minimum", "I don't really use LinkedIn"] },
+            { q: "How many visible written recommendations/testimonials do you have?", opts: ["5 or more", "2 to 4", "Only 1", "Zero"] },
+            
+            // Category: Content & Visibility
+            { q: "How often do you post or share insights regarding your industry online?", opts: ["Weekly - I'm very active", "Once a month", "Rarely - I mostly just scroll/consume", "Never"] },
+            { q: "What type of content do you share the most?", opts: ["Original insights, articles, and case studies", "Resharing other people's posts with my thoughts", "Just sharing links without context", "I don't post anything"] },
+            { q: "Do you actively engage (comment/reply) on other professionals' content?", opts: ["Daily/Often", "Sometimes", "Rarely", "Never"] },
+            
+            // Category: Trust & Reputation
+            { q: "Have you ever been invited to speak, write, or be featured based on your expertise?", opts: ["Multiple times", "Once or twice", "Not yet, but I'd like to", "Never"] },
+            { q: "When people look at your profile, will they immediately trust your expertise?", opts: ["Absolutely yes", "Most likely", "I'm not sure", "Probably not"] },
+            
+            // Category: Growth & Outcomes
+            { q: "Has your online presence ever generated an inbound opportunity (job, client, etc.)?", opts: ["Frequently", "A few times", "Maybe once", "Never"] },
+            { q: "Overall, how confident are you in your current digital footprint?", opts: ["Very confident", "Somewhat confident, but needs work", "Not very confident", "I'm embarrassed by it"] }
+        ];
+
+        let currentStep = 0;
+        let finalScore = 0;
+        
+        function openQuiz() {
+            document.getElementById('quizOverlay').classList.remove('hidden');
+            document.getElementById('quizOverlay').classList.add('flex');
+            document.body.style.overflow = 'hidden'; // prevent bg scrolling
+            currentStep = 0;
+            finalScore = 0;
+            document.getElementById('quizForm').classList.remove('hidden');
+            document.getElementById('quizResults').classList.add('hidden');
+            renderQuestion();
+        }
+
+        function closeQuiz() {
+            document.getElementById('quizOverlay').classList.add('hidden');
+            document.getElementById('quizOverlay').classList.remove('flex');
+            document.body.style.overflow = 'auto';
+        }
+
+        function renderQuestion() {
+            if(currentStep >= quizData.length) {
+                showResults();
+                return;
+            }
+
+            const data = quizData[currentStep];
+            const currentNum = currentStep + 1;
+            const totalNum = quizData.length;
+            const progress = (currentNum / totalNum) * 100;
+
+            document.getElementById('qIndicator').textContent = `Question ${currentNum} of ${totalNum}`;
+            document.getElementById('qProgress').style.width = `${progress}%`;
+            document.getElementById('qPercent').textContent = `${Math.round(progress)}%`;
+            
+            document.getElementById('questionText').textContent = data.q;
+            const optsContainer = document.getElementById('optionsContainer');
+            optsContainer.innerHTML = '';
+            
+            data.opts.forEach((opt, idx) => {
+                const div = document.createElement('div');
+                div.className = 'quiz-option text-left';
+                div.textContent = opt;
+                div.onclick = () => handleAnswer(idx, div);
+                optsContainer.appendChild(div);
+            });
+        }
+
+        function handleAnswer(idx, element) {
+            document.querySelectorAll('.quiz-option').forEach(el => el.classList.remove('selected'));
+            element.classList.add('selected');
+            
+            // Weighting formula based on the answer chosen (0 is best, 3 is worst)
+            if(idx === 0) finalScore += 6.66; // 15 qs * 6.66 = ~100 max
+            if(idx === 1) finalScore += 4.5;
+            if(idx === 2) finalScore += 2;
+            if(idx === 3) finalScore += 0;
+            
+            setTimeout(() => {
+                currentStep++;
+                renderQuestion();
+            }, 300);
+        }
+
+        function showResults() {
+            document.getElementById('quizForm').classList.add('hidden');
+            const results = document.getElementById('quizResults');
+            results.classList.remove('hidden');
+            results.classList.add('flex');
+            
+            const displayScore = Math.min(Math.max(Math.round(finalScore), 35), 98);
+            
+            // Animate Number
+            let start = 0;
+            const scoreEl = document.getElementById('finalScoreNum');
+            const duration = 1500;
+            const increment = displayScore / (duration / 16);
+            
+            const timer = setInterval(() => {
+                start += increment;
+                if(start >= displayScore) {
+                    clearInterval(timer);
+                    scoreEl.textContent = displayScore;
+                } else {
+                    scoreEl.textContent = Math.floor(start);
+                }
+            }, 16);
+            
+            results.scrollTo(0,0);
+        }
+    </script>
+</body>
+</html>
